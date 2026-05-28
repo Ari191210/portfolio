@@ -1,7 +1,7 @@
 import { Card } from '@/components/ui/card';
 import { Spotlight } from '@/components/ui/spotlight';
 import { SplineScene } from '@/components/ui/splite';
-import { ExternalLink, Mail, Trophy, Code2, Cpu, ChevronDown } from 'lucide-react';
+import { ExternalLink, Mail, Trophy, Code2, Cpu, ChevronDown, Wrench } from 'lucide-react';
 
 function GithubIcon({ size = 16 }: { size?: number }) {
   return (
@@ -19,10 +19,32 @@ function LinkedInIcon({ size = 16 }: { size?: number }) {
   );
 }
 
+const stats = [
+  { value: '9×', label: 'First Place' },
+  { value: '21', label: 'Total Wins' },
+  { value: '95.4%', label: 'Grade 10 Boards' },
+  { value: '41+', label: 'AI Tools Built' },
+];
+
 const skills = {
-  Robotics: ['Arduino & Embedded C', 'Combat & Racing Robots', 'FPV Drones & Tuning', 'CAD & 3D Printing', 'Autonomous Navigation', 'Sensors & Electronics'],
-  'Web & AI': ['Next.js / React', 'TypeScript', 'Tailwind CSS', 'Supabase / PostgreSQL', 'Claude AI API', 'Python Fundamentals'],
-  Tools: ['Git & GitHub', 'Vercel', 'Arduino IDE', 'Supabase', 'Resend'],
+  Robotics: {
+    icon: <Cpu size={15} />,
+    color: 'text-orange-400',
+    bg: 'bg-orange-500/8 border-orange-500/15',
+    items: ['Arduino & Embedded C', 'Combat Robots', 'FPV Drones', 'CAD & 3D Printing', 'Autonomous Navigation', 'Sensors & Electronics'],
+  },
+  'Web & AI': {
+    icon: <Code2 size={15} />,
+    color: 'text-[var(--accent-2)]',
+    bg: 'bg-indigo-500/8 border-indigo-500/15',
+    items: ['Next.js / React', 'TypeScript', 'Tailwind CSS', 'Supabase / PostgreSQL', 'Claude AI API', 'Python'],
+  },
+  Tools: {
+    icon: <Wrench size={15} />,
+    color: 'text-emerald-400',
+    bg: 'bg-emerald-500/8 border-emerald-500/15',
+    items: ['Git & GitHub', 'Vercel', 'Arduino IDE', 'Supabase', 'Resend'],
+  },
 };
 
 const projects = [
@@ -35,14 +57,16 @@ const projects = [
     link: 'https://studyledger.in',
     github: 'https://github.com/Ari191210/Ledger-Ai',
     live: true,
+    featured: true,
   },
   {
     name: 'Competitive Robotics Systems',
     tagline: 'National-level hardware — 9 first-place wins',
     description:
-      'Built a fleet of competition robots from scratch: a robosoccer bot with precision drivetrain control, 15kg and 8kg combat robots optimised for robowar, a 5-inch FPV racing drone, and an ongoing micromouse with colour-based path detection.',
+      'Built a fleet of competition robots from scratch: a robosoccer bot, 15kg & 8kg combat robots, a 5-inch FPV racing drone, and an ongoing micromouse with colour-based path detection.',
     tech: ['Arduino', 'C++', 'Embedded Electronics', 'CAD', '3D Printing', 'FPV Drones'],
     live: false,
+    featured: false,
   },
   {
     name: 'RoboKnights Website',
@@ -52,161 +76,196 @@ const projects = [
     tech: ['HTML', 'CSS', 'JavaScript'],
     github: 'https://github.com/Ari191210/RoboKnights-Clan.github.io',
     live: false,
+    featured: false,
   },
 ];
 
 const achievements = [
-  { place: '1st', national: true,  event: 'IIIT-Delhi Robosoccer 2025 — Robosoccer' },
-  { place: '1st', national: true,  event: 'Over Torque Sankalan 2025, DTU — Robo Race' },
-  { place: '1st', national: true,  event: 'WARTEX 10.0 2024 — Robowar' },
-  { place: '1st', national: true,  event: 'Technothon 2024 — Robowar' },
-  { place: '1st', national: true,  event: 'Tinkerers 2024 — Robosoccer' },
-  { place: '1st', national: true,  event: 'Chromatic Circuits 2024 — Roborace' },
-  { place: '1st', national: true,  event: 'Spectrum Melange 2024 — Robosoccer' },
-  { place: '1st', national: true,  event: 'Abhivyakti 2024 — Robowar' },
-  { place: '1st', national: true,  event: 'ATLENT 4.0 2024 — Robowar' },
-  { place: '2nd', national: true,  event: 'Silico Battles 2025 — Robowar' },
-  { place: '2nd', national: true,  event: 'Code 2K25 — Robowar' },
-  { place: '2nd', national: true,  event: 'Titan Clash ACON 4.0 2025 — Robo-Sumo' },
-  { place: '2nd', national: true,  event: 'Robotronics 2025 — Robosoccer' },
-  { place: '2nd', national: true,  event: 'Inter-DPS IT Fest Skyline 2025 — Drone Race' },
-  { place: '2nd', national: true,  event: 'Tech Spectrum 2024 — Robosoccer' },
-  { place: '3rd', national: true,  event: 'IILM Ignite 2025 — Robo Race' },
-  { place: '3rd', national: true,  event: 'IILM Ignite 2025 — Drone Race' },
-  { place: '3rd', national: true,  event: 'IILM Ignite 2025 — Robowar' },
-  { place: '3rd', national: true,  event: 'Over Torque Sankalan 2025, DTU — Robo Race' },
-  { place: '3rd', national: true,  event: 'Spectrum Melange 2024 — Roborace' },
-  { place: 'Special', national: true, event: 'Best in Obstacle Master — Inter-DPS IT Fest 2024 (Drone)' },
+  { place: '1st', national: true, event: 'IIIT-Delhi Robosoccer 2025', type: 'Robosoccer' },
+  { place: '1st', national: true, event: 'Over Torque Sankalan 2025, DTU', type: 'Robo Race' },
+  { place: '1st', national: true, event: 'WARTEX 10.0 2024', type: 'Robowar' },
+  { place: '1st', national: true, event: 'Technothon 2024', type: 'Robowar' },
+  { place: '1st', national: true, event: 'Tinkerers 2024', type: 'Robosoccer' },
+  { place: '1st', national: true, event: 'Chromatic Circuits 2024', type: 'Roborace' },
+  { place: '1st', national: true, event: 'Spectrum Melange 2024', type: 'Robosoccer' },
+  { place: '1st', national: true, event: 'Abhivyakti 2024', type: 'Robowar' },
+  { place: '1st', national: true, event: 'ATLENT 4.0 2024', type: 'Robowar' },
+  { place: '2nd', national: true, event: 'Silico Battles 2025', type: 'Robowar' },
+  { place: '2nd', national: true, event: 'Code 2K25', type: 'Robowar' },
+  { place: '2nd', national: true, event: 'Titan Clash ACON 4.0 2025', type: 'Robo-Sumo' },
+  { place: '2nd', national: true, event: 'Robotronics 2025', type: 'Robosoccer' },
+  { place: '2nd', national: true, event: 'Inter-DPS IT Fest Skyline 2025', type: 'Drone Race' },
+  { place: '2nd', national: true, event: 'Tech Spectrum 2024', type: 'Robosoccer' },
+  { place: '3rd', national: true, event: 'IILM Ignite 2025', type: 'Robo Race' },
+  { place: '3rd', national: true, event: 'IILM Ignite 2025', type: 'Drone Race' },
+  { place: '3rd', national: true, event: 'IILM Ignite 2025', type: 'Robowar' },
+  { place: '3rd', national: true, event: 'Over Torque Sankalan 2025, DTU', type: 'Robo Race' },
+  { place: '3rd', national: true, event: 'Spectrum Melange 2024', type: 'Roborace' },
+  { place: 'Award', national: true, event: 'Best Obstacle Master — Inter-DPS IT Fest 2024', type: 'Drone' },
 ];
+
+const medalCount = {
+  '1st': achievements.filter(a => a.place === '1st').length,
+  '2nd': achievements.filter(a => a.place === '2nd').length,
+  '3rd': achievements.filter(a => a.place === '3rd').length,
+  Award: achievements.filter(a => a.place === 'Award').length,
+};
 
 export default function Page() {
   return (
     <main className="min-h-screen bg-[var(--bg)]">
+
       {/* Nav */}
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 backdrop-blur-md border-b border-[var(--border)] bg-[var(--bg)]/80">
-        <span className="font-semibold text-[var(--text)] tracking-tight">AO</span>
-        <div className="flex items-center gap-6 text-sm text-[var(--text-2)]">
+      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-10 py-4 backdrop-blur-xl border-b border-[var(--border)] bg-[var(--bg)]/70">
+        <span className="font-bold text-[var(--text)] tracking-tight text-lg">
+          <span className="text-[var(--accent-2)]">A</span>O
+        </span>
+        <div className="hidden md:flex items-center gap-8 text-sm text-[var(--text-3)]">
           {['About', 'Projects', 'Achievements', 'Contact'].map((s) => (
-            <a
-              key={s}
-              href={`#${s.toLowerCase()}`}
-              className="hover:text-[var(--text)] transition-colors"
-            >
+            <a key={s} href={`#${s.toLowerCase()}`}
+              className="hover:text-[var(--text)] transition-colors duration-200 hover:text-white">
               {s}
             </a>
           ))}
         </div>
+        <a href="https://studyledger.in" target="_blank" rel="noopener noreferrer"
+          className="hidden md:flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium bg-[var(--accent)] text-white rounded-full hover:bg-[var(--accent-2)] transition-colors">
+          studyledger.in <ExternalLink size={11} />
+        </a>
       </nav>
 
       {/* Hero */}
       <section className="relative pt-20 min-h-screen">
-        <Card className="mx-4 md:mx-8 mt-6 min-h-[calc(100vh-6rem)] bg-black/[0.96] relative overflow-hidden border-[var(--border)]">
+        <Card className="mx-3 md:mx-6 mt-4 min-h-[calc(100vh-5rem)] bg-[#050505] relative overflow-hidden rounded-2xl border-[var(--border)]">
           <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="white" />
 
-          <div className="flex flex-col md:flex-row h-full min-h-[calc(100vh-8rem)]">
+          {/* subtle grid inside hero */}
+          <div className="absolute inset-0 dot-grid opacity-30 pointer-events-none" />
+
+          {/* radial glow behind text */}
+          <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none" />
+
+          <div className="flex flex-col md:flex-row h-full min-h-[calc(100vh-6rem)]">
             {/* Left */}
-            <div className="flex-1 p-8 md:p-12 relative z-10 flex flex-col justify-center">
-              <p className="text-[var(--accent-2)] text-sm font-mono mb-4 tracking-widest uppercase">
-                DPS RK Puram · Roboknights
-              </p>
-              <h1 className="text-5xl md:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400 leading-tight mb-4">
-                Aryamman
+            <div className="flex-1 p-8 md:p-14 relative z-10 flex flex-col justify-center">
+              <div className="flex items-center gap-2 mb-6">
+                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                <span className="text-xs text-[var(--text-3)] font-mono tracking-widest uppercase">DPS RK Puram · Roboknights · Delhi</span>
+              </div>
+
+              <h1 className="text-6xl md:text-8xl font-black leading-none mb-5 tracking-tight">
+                <span className="bg-clip-text text-transparent bg-gradient-to-br from-white via-neutral-200 to-neutral-500">
+                  Aryamman
+                </span>
                 <br />
-                Ojha
+                <span className="bg-clip-text text-transparent bg-gradient-to-br from-[var(--accent-2)] via-indigo-300 to-purple-400">
+                  Ojha
+                </span>
               </h1>
-              <p className="text-[var(--text-2)] text-lg md:text-xl max-w-md mb-8 leading-relaxed">
-                Student developer & robotics competitor. I build AI-powered tools and robots that win competitions.
+
+              <p className="text-[var(--text-2)] text-base md:text-lg max-w-sm mb-8 leading-relaxed">
+                Student developer & robotics competitor.
+                <br />
+                I build AI tools and robots that win.
               </p>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href="https://studyledger.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-5 py-2.5 bg-[var(--accent)] text-white rounded-lg text-sm font-medium hover:bg-[var(--accent-2)] transition-colors"
-                >
-                  studyledger.in <ExternalLink size={14} />
+
+              <div className="flex flex-wrap gap-3 mb-10">
+                <a href="https://studyledger.in" target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-5 py-2.5 bg-[var(--accent)] text-white rounded-xl text-sm font-semibold hover:bg-[var(--accent-2)] transition-all hover:shadow-lg hover:shadow-indigo-500/20">
+                  studyledger.in <ExternalLink size={13} />
                 </a>
-                <a
-                  href="https://github.com/Ari191210"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-5 py-2.5 border border-[var(--border)] text-[var(--text-2)] rounded-lg text-sm font-medium hover:text-[var(--text)] hover:border-[var(--text-3)] transition-colors"
-                >
+                <a href="https://github.com/Ari191210" target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-5 py-2.5 border border-[var(--border-2)] text-[var(--text-2)] rounded-xl text-sm font-medium hover:text-white hover:border-[var(--text-3)] transition-all bg-white/[0.02]">
                   <GithubIcon size={14} /> GitHub
                 </a>
               </div>
-              <a
-                href="#about"
-                className="mt-12 flex items-center gap-2 text-[var(--text-3)] text-sm hover:text-[var(--text-2)] transition-colors w-fit"
-              >
-                Scroll down <ChevronDown size={14} className="animate-bounce" />
-              </a>
+
+              {/* mini stats */}
+              <div className="flex gap-6 border-t border-[var(--border)] pt-8">
+                {stats.map((s) => (
+                  <div key={s.label}>
+                    <div className="text-2xl font-bold text-white">{s.value}</div>
+                    <div className="text-[10px] text-[var(--text-3)] uppercase tracking-wider mt-0.5">{s.label}</div>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            {/* Right — Spline 3D */}
-            <div className="flex-1 relative min-h-[300px] md:min-h-0">
-              <SplineScene
-                scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-                className="w-full h-full"
-              />
+            {/* Right — Spline */}
+            <div className="flex-1 relative min-h-[320px] md:min-h-0">
+              <SplineScene scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" className="w-full h-full" />
             </div>
           </div>
+
+          <a href="#about"
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-[var(--text-3)] text-xs hover:text-[var(--text-2)] transition-colors z-10">
+            <span>scroll</span>
+            <ChevronDown size={14} className="animate-bounce" />
+          </a>
         </Card>
       </section>
 
       {/* About */}
-      <section id="about" className="px-4 md:px-8 py-24">
+      <section id="about" className="px-4 md:px-8 py-24 dot-grid">
         <div className="max-w-4xl mx-auto">
-          <p className="text-[var(--accent)] font-mono text-sm mb-3 tracking-widest uppercase">About</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-[var(--text)] mb-8">
-            Builder by day,
-            <br />
-            competitor by weekend.
+          <p className="text-[var(--accent)] font-mono text-xs mb-3 tracking-[0.2em] uppercase">About</p>
+          <h2 className="text-4xl md:text-5xl font-black text-white mb-10 leading-tight">
+            Builder by day,<br />
+            <span className="text-[var(--text-3)]">competitor by weekend.</span>
           </h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            <p className="text-[var(--text-2)] leading-relaxed text-lg">
-              I&apos;m Aryamman Ojha, a Grade 11 student at DPS RK Puram and a core member of{' '}
-              <span className="text-[var(--accent-2)]">Roboknights</span> — the school&apos;s
-              competitive robotics club. I scored 95.4% in my Grade 10 boards and was awarded the{' '}
-              <span className="text-[var(--accent-2)]">Blue Blazer for Academic Excellence</span> four years running.
-            </p>
-            <p className="text-[var(--text-2)] leading-relaxed text-lg">
-              Outside academics I build things — combat robots, racing drones, and robosoccer bots that compete at national level.
-              My software project{' '}
-              <a href="https://studyledger.in" className="text-[var(--accent-2)] hover:underline">
-                studyledger.in
-              </a>{' '}
-              is a production SaaS app with 41+ AI tools for students, built solo with Next.js, Supabase, and Claude AI.
-            </p>
+
+          {/* highlight chips */}
+          <div className="flex flex-wrap gap-2 mb-10">
+            {['Grade 11 · DPS RK Puram', '95.4% Grade 10 Boards', 'Blue Blazer ×4', 'Roboknights', 'Delhi, India'].map((chip) => (
+              <span key={chip} className="px-3 py-1 text-xs rounded-full border border-[var(--border-2)] text-[var(--text-2)] bg-white/[0.03]">
+                {chip}
+              </span>
+            ))}
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-2)]">
+              <p className="text-[var(--text-2)] leading-relaxed">
+                I&apos;m a core member of{' '}
+                <span className="text-white font-medium">Roboknights</span> — DPS RK Puram&apos;s competitive robotics team.
+                I&apos;ve competed at national-level college fests across Delhi NCR, winning 9 first places in
+                robowar, robosoccer, roborace, and drone events.
+              </p>
+            </div>
+            <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-2)]">
+              <p className="text-[var(--text-2)] leading-relaxed">
+                On the software side, I built{' '}
+                <a href="https://studyledger.in" className="text-white font-medium hover:text-[var(--accent-2)] transition-colors">
+                  studyledger.in
+                </a>{' '}
+                — a production SaaS with 41+ AI tools for students, built solo using Next.js, Supabase, and Claude AI.
+                It&apos;s live with real users.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Skills */}
-      <section className="px-4 md:px-8 py-16 border-t border-[var(--border)]">
+      <section className="px-4 md:px-8 py-20 border-t border-[var(--border)]">
         <div className="max-w-4xl mx-auto">
-          <p className="text-[var(--accent)] font-mono text-sm mb-3 tracking-widest uppercase">Skills</p>
-          <h2 className="text-3xl font-bold text-[var(--text)] mb-10">What I work with</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {Object.entries(skills).map(([category, items]) => (
-              <div
-                key={category}
-                className="p-6 rounded-xl border border-[var(--border)] bg-[var(--bg-2)] hover:border-[var(--accent)] transition-colors"
-              >
-                <div className="flex items-center gap-2 mb-4">
-                  {category === 'Robotics' && <Cpu size={16} className="text-[var(--accent)]" />}
-                  {category === 'Web & AI' && <Code2 size={16} className="text-[var(--accent)]" />}
-                  {category === 'Tools' && <GithubIcon size={16} />}
-                  <h3 className="font-semibold text-[var(--text)]">{category}</h3>
+          <p className="text-[var(--accent)] font-mono text-xs mb-3 tracking-[0.2em] uppercase">Skills</p>
+          <h2 className="text-3xl font-black text-white mb-10">What I work with</h2>
+          <div className="grid md:grid-cols-3 gap-5">
+            {Object.entries(skills).map(([category, { icon, color, bg, items }]) => (
+              <div key={category}
+                className="glow-border p-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-2)] hover:bg-[var(--bg-3)] transition-all duration-300">
+                <div className={`flex items-center gap-2 mb-5 ${color}`}>
+                  {icon}
+                  <h3 className="font-semibold text-white text-sm">{category}</h3>
                 </div>
-                <ul className="space-y-2">
+                <div className="flex flex-wrap gap-2">
                   {items.map((item) => (
-                    <li key={item} className="text-[var(--text-2)] text-sm flex items-center gap-2">
-                      <span className="w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0" />
+                    <span key={item} className={`px-2.5 py-1 text-xs rounded-lg border ${bg} text-[var(--text-2)]`}>
                       {item}
-                    </li>
+                    </span>
                   ))}
-                </ul>
+                </div>
               </div>
             ))}
           </div>
@@ -214,22 +273,30 @@ export default function Page() {
       </section>
 
       {/* Projects */}
-      <section id="projects" className="px-4 md:px-8 py-24 border-t border-[var(--border)]">
+      <section id="projects" className="px-4 md:px-8 py-20 border-t border-[var(--border)]">
         <div className="max-w-4xl mx-auto">
-          <p className="text-[var(--accent)] font-mono text-sm mb-3 tracking-widest uppercase">Projects</p>
-          <h2 className="text-3xl font-bold text-[var(--text)] mb-10">Things I&apos;ve built</h2>
-          <div className="grid gap-6">
+          <p className="text-[var(--accent)] font-mono text-xs mb-3 tracking-[0.2em] uppercase">Projects</p>
+          <h2 className="text-3xl font-black text-white mb-10">Things I&apos;ve built</h2>
+          <div className="grid gap-4">
             {projects.map((p) => (
-              <div
-                key={p.name}
-                className="group p-6 rounded-xl border border-[var(--border)] bg-[var(--bg-2)] hover:border-[var(--accent)]/50 transition-all"
-              >
-                <div className="flex items-start justify-between mb-3">
+              <div key={p.name}
+                className={`group glow-border relative rounded-2xl border transition-all duration-300 overflow-hidden
+                  ${p.featured
+                    ? 'border-indigo-500/30 bg-gradient-to-br from-indigo-950/40 via-[var(--bg-2)] to-[var(--bg-2)] p-7'
+                    : 'border-[var(--border)] bg-[var(--bg-2)] hover:bg-[var(--bg-3)] p-6'
+                  }`}>
+
+                {p.featured && (
+                  <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
+                )}
+
+                <div className="relative flex items-start justify-between mb-3">
                   <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <h3 className="font-semibold text-[var(--text)] text-lg">{p.name}</h3>
+                    <div className="flex items-center gap-2.5 mb-1">
+                      <h3 className={`font-bold text-white ${p.featured ? 'text-xl' : 'text-base'}`}>{p.name}</h3>
                       {p.live && (
-                        <span className="px-2 py-0.5 text-xs rounded-full bg-green-500/10 text-green-400 border border-green-500/20">
+                        <span className="flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded-full bg-green-500/10 text-green-400 border border-green-500/20">
+                          <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
                           Live
                         </span>
                       )}
@@ -238,24 +305,25 @@ export default function Page() {
                   </div>
                   <div className="flex items-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
                     {p.github && (
-                      <a href={p.github} target="_blank" rel="noopener noreferrer">
+                      <a href={p.github} target="_blank" rel="noopener noreferrer"
+                        className="text-[var(--text-3)] hover:text-white transition-colors">
                         <GithubIcon size={16} />
                       </a>
                     )}
                     {p.link && (
-                      <a href={p.link} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink size={16} className="text-[var(--text-2)] hover:text-[var(--text)] transition-colors" />
+                      <a href={p.link} target="_blank" rel="noopener noreferrer"
+                        className="text-[var(--text-3)] hover:text-white transition-colors">
+                        <ExternalLink size={15} />
                       </a>
                     )}
                   </div>
                 </div>
-                <p className="text-[var(--text-2)] text-sm leading-relaxed mb-4">{p.description}</p>
-                <div className="flex flex-wrap gap-2">
+
+                <p className="text-[var(--text-2)] text-sm leading-relaxed mb-4 relative">{p.description}</p>
+                <div className="flex flex-wrap gap-1.5 relative">
                   {p.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2 py-1 text-xs rounded-md bg-[var(--bg-3)] text-[var(--text-3)] border border-[var(--border)]"
-                    >
+                    <span key={t}
+                      className="px-2.5 py-1 text-xs rounded-lg bg-white/[0.04] text-[var(--text-3)] border border-[var(--border)]">
                       {t}
                     </span>
                   ))}
@@ -267,37 +335,44 @@ export default function Page() {
       </section>
 
       {/* Achievements */}
-      <section id="achievements" className="px-4 md:px-8 py-24 border-t border-[var(--border)]">
+      <section id="achievements" className="px-4 md:px-8 py-20 border-t border-[var(--border)] dot-grid">
         <div className="max-w-4xl mx-auto">
-          <p className="text-[var(--accent)] font-mono text-sm mb-3 tracking-widest uppercase">Achievements</p>
-          <h2 className="text-3xl font-bold text-[var(--text)] mb-10">Competition record</h2>
-          <div className="grid md:grid-cols-2 gap-3">
+          <p className="text-[var(--accent)] font-mono text-xs mb-3 tracking-[0.2em] uppercase">Achievements</p>
+          <h2 className="text-3xl font-black text-white mb-8">Competition record</h2>
+
+          {/* medal summary */}
+          <div className="grid grid-cols-4 gap-3 mb-8">
+            {[
+              { emoji: '🥇', count: medalCount['1st'], label: 'Gold', color: 'border-yellow-500/20 bg-yellow-500/5' },
+              { emoji: '🥈', count: medalCount['2nd'], label: 'Silver', color: 'border-slate-400/20 bg-slate-400/5' },
+              { emoji: '🥉', count: medalCount['3rd'], label: 'Bronze', color: 'border-orange-500/20 bg-orange-500/5' },
+              { emoji: '⭐', count: medalCount['Award'], label: 'Special', color: 'border-purple-500/20 bg-purple-500/5' },
+            ].map((m) => (
+              <div key={m.label} className={`flex flex-col items-center justify-center py-4 rounded-2xl border ${m.color}`}>
+                <span className="text-2xl mb-1">{m.emoji}</span>
+                <span className="text-2xl font-black text-white">{m.count}</span>
+                <span className="text-[10px] text-[var(--text-3)] uppercase tracking-wider">{m.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-2">
             {achievements.map((a, i) => (
-              <div
-                key={i}
-                className="flex items-center gap-3 p-4 rounded-lg border border-[var(--border)] bg-[var(--bg-2)] hover:border-[var(--accent)]/40 transition-colors"
-              >
-                <div
-                  className={`flex-shrink-0 w-20 text-center px-2 py-1 rounded-md text-xs font-bold ${
-                    a.place === '1st'
-                      ? 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20'
-                      : a.place === '2nd'
-                      ? 'bg-slate-400/10 text-slate-300 border border-slate-400/20'
-                      : a.place === '3rd'
-                      ? 'bg-orange-600/10 text-orange-400 border border-orange-600/20'
-                      : 'bg-purple-500/10 text-purple-400 border border-purple-500/20'
-                  }`}
-                >
-                  {a.place === '1st' ? '🥇 1st'
-                    : a.place === '2nd' ? '🥈 2nd'
-                    : a.place === '3rd' ? '🥉 3rd'
-                    : '⭐ Award'}
-                </div>
+              <div key={i}
+                className="flex items-center gap-3 px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--bg-2)] hover:border-[var(--border-2)] hover:bg-[var(--bg-3)] transition-all duration-200">
+                <span className={`flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-sm
+                  ${a.place === '1st' ? 'bg-yellow-500/10'
+                    : a.place === '2nd' ? 'bg-slate-400/10'
+                    : a.place === '3rd' ? 'bg-orange-500/10'
+                    : 'bg-purple-500/10'}`}>
+                  {a.place === '1st' ? '🥇' : a.place === '2nd' ? '🥈' : a.place === '3rd' ? '🥉' : '⭐'}
+                </span>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[var(--text-2)] text-sm">{a.event}</span>
+                  <div className="text-[var(--text-2)] text-sm font-medium truncate">{a.event}</div>
+                  <div className="flex items-center gap-1.5 mt-0.5">
+                    <span className="text-[var(--text-3)] text-xs">{a.type}</span>
                     {a.national && (
-                      <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-[var(--accent)]/10 text-[var(--accent-2)] border border-[var(--accent)]/20 tracking-wide uppercase">
+                      <span className="px-1.5 py-px text-[9px] font-bold rounded bg-[var(--accent)]/10 text-[var(--accent-2)] border border-[var(--accent)]/15 tracking-wider uppercase">
                         National
                       </span>
                     )}
@@ -306,58 +381,49 @@ export default function Page() {
               </div>
             ))}
           </div>
-          <div className="mt-8 flex items-center gap-3 p-4 rounded-lg border border-[var(--accent)]/20 bg-[var(--accent-glow)]">
-            <Trophy size={16} className="text-[var(--accent)] flex-shrink-0" />
+
+          <div className="mt-6 flex items-center gap-3 p-4 rounded-2xl border border-[var(--accent)]/15 bg-[var(--accent-glow)]">
+            <Trophy size={15} className="text-[var(--accent)] flex-shrink-0" />
             <p className="text-[var(--text-2)] text-sm">
-              Member of <span className="text-[var(--accent-2)] font-medium">Roboknights</span> — the
-              premier robotics club at DPS RK Puram
+              Member of <span className="text-white font-semibold">Roboknights</span> — the premier robotics club at DPS RK Puram
             </p>
           </div>
         </div>
       </section>
 
       {/* Contact */}
-      <section id="contact" className="px-4 md:px-8 py-24 border-t border-[var(--border)]">
+      <section id="contact" className="px-4 md:px-8 py-20 border-t border-[var(--border)]">
         <div className="max-w-4xl mx-auto">
-          <p className="text-[var(--accent)] font-mono text-sm mb-3 tracking-widest uppercase">Contact</p>
-          <h2 className="text-3xl font-bold text-[var(--text)] mb-4">Get in touch</h2>
-          <p className="text-[var(--text-2)] mb-10 max-w-md">
-            Want to collaborate on a project, talk robotics, or just say hi? I&apos;m always open to a conversation.
+          <p className="text-[var(--accent)] font-mono text-xs mb-3 tracking-[0.2em] uppercase">Contact</p>
+          <h2 className="text-4xl font-black text-white mb-3">Get in touch</h2>
+          <p className="text-[var(--text-2)] mb-10 max-w-sm text-sm leading-relaxed">
+            Want to collaborate, talk robotics, or just say hi?
           </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <a
-              href="mailto:ojhaaryamman@gmail.com"
-              className="flex items-center gap-3 px-6 py-3 bg-[var(--accent)] text-white rounded-lg text-sm font-medium hover:bg-[var(--accent-2)] transition-colors"
-            >
-              <Mail size={16} /> ojhaaryamman@gmail.com
+          <div className="flex flex-col sm:flex-row gap-3">
+            <a href="mailto:ojhaaryamman@gmail.com"
+              className="flex items-center gap-2.5 px-6 py-3 bg-[var(--accent)] text-white rounded-xl text-sm font-semibold hover:bg-[var(--accent-2)] transition-all hover:shadow-lg hover:shadow-indigo-500/20">
+              <Mail size={15} /> ojhaaryamman@gmail.com
             </a>
-            <a
-              href="https://github.com/Ari191210"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 px-6 py-3 border border-[var(--border)] text-[var(--text-2)] rounded-lg text-sm font-medium hover:text-[var(--text)] hover:border-[var(--text-3)] transition-colors"
-            >
-              <GithubIcon size={16} /> GitHub
+            <a href="https://github.com/Ari191210" target="_blank" rel="noopener noreferrer"
+              className="flex items-center gap-2.5 px-5 py-3 border border-[var(--border-2)] text-[var(--text-2)] rounded-xl text-sm font-medium hover:text-white hover:border-[var(--text-3)] transition-all bg-white/[0.02]">
+              <GithubIcon size={15} /> GitHub
             </a>
-            <a
-              href="https://www.linkedin.com/in/aryamman-ojha-4429462a4"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 px-6 py-3 border border-[var(--border)] text-[var(--text-2)] rounded-lg text-sm font-medium hover:text-[var(--text)] hover:border-[var(--text-3)] transition-colors"
-            >
-              <LinkedInIcon size={16} /> LinkedIn
+            <a href="https://www.linkedin.com/in/aryamman-ojha-4429462a4" target="_blank" rel="noopener noreferrer"
+              className="flex items-center gap-2.5 px-5 py-3 border border-[var(--border-2)] text-[var(--text-2)] rounded-xl text-sm font-medium hover:text-white hover:border-[var(--text-3)] transition-all bg-white/[0.02]">
+              <LinkedInIcon size={15} /> LinkedIn
             </a>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="px-4 md:px-8 py-8 border-t border-[var(--border)]">
-        <div className="max-w-4xl mx-auto flex items-center justify-between text-[var(--text-3)] text-sm">
-          <span>Aryamman Ojha</span>
-          <span>Built with Next.js · Deployed on Vercel</span>
+      <footer className="px-4 md:px-8 py-6 border-t border-[var(--border)]">
+        <div className="max-w-4xl mx-auto flex items-center justify-between text-[var(--text-3)] text-xs">
+          <span className="font-medium">Aryamman Ojha</span>
+          <span>Next.js · Vercel · 2026</span>
         </div>
       </footer>
+
     </main>
   );
 }
